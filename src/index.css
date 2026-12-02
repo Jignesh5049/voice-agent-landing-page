@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-linen: #FAF7F2;
+  --color-oat: #F2ECE2;
+  --color-espresso: #1C1613;
+  --color-umber: #625850;
+  --color-stone: #8F847A;
+  --color-terracotta: #C84B24;
+  --color-terracotta-hover: #A93B19;
+  --color-sage: #2E6F4E;
+  --color-sage-bg: #E8F3EC;
+  --color-cast-iron: #161210;
+  --color-cast-text: #F5EFE6;
+  --color-cast-border: #2B2420;
+  --color-ember: #E05A2B;
+  --color-hairline: #E6DFD5;
+  --color-ticket: #FDFBF7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F2;
+    color: #1C1613;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1C1613;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #C84B24;
+    color: #FAF7F2;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ticketSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sagePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+.animate-wave {
+  animation: wavePulse 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-ticket {
+  animation: ticketSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sage-dot {
+  animation: sagePulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-wave,
+  .animate-ticket,
+  .animate-sage-dot {
+    animation: none !important;
+  }
+}
