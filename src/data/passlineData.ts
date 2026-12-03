@@ -1,6 +1,8 @@
-export type HeroScenarioId = 'rush' | 'closed'
+export type HeroScenarioId = 'rush' | 'booking' | 'closed'
 
 export type PlanOptionId = 'voice-only' | 'voice-qr-billing' | 'custom'
+
+export type ScrollChapterId = 'voice' | 'qr' | 'kitchen' | 'billing'
 
 export interface TranscriptTurn {
   id: string
@@ -20,6 +22,7 @@ export interface TicketItem {
 
 export interface HeroScenario {
   id: HeroScenarioId
+  shortLabel: string
   label: string
   storeStatus: 'open' | 'closed'
   storeStatusLabel: string
@@ -40,6 +43,14 @@ export interface HeroScenario {
     loyaltyEarned: string
     stamps: string[]
   }
+  bookingCard?: {
+    reservationId: string
+    tableLabel: string
+    partySize: string
+    timeSlot: string
+    guestNote: string
+    smsStatus: string
+  }
   closedGate?: {
     timestamp: string
     rule: string
@@ -52,7 +63,8 @@ export interface HeroScenario {
 export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
   rush: {
     id: 'rush',
-    label: 'Friday Rush Order',
+    shortLabel: 'Rush Order',
+    label: 'Friday Rush Takeaway',
     storeStatus: 'open',
     storeStatusLabel: 'Store Open',
     callerTag: 'Returning Caller · Sam K.',
@@ -108,9 +120,52 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
       stamps: ['Printed to kitchen', 'SMS tracking sent'],
     },
   },
+  booking: {
+    id: 'booking',
+    shortLabel: 'Table Booking',
+    label: 'Dine-In Table Reservation',
+    storeStatus: 'open',
+    storeStatusLabel: 'Floor Live',
+    callerTag: 'Incoming Call · Ananya R.',
+    callerMeta: 'Dine-in Inquiry · +91 99••• ••412',
+    pickupLatency: '0.5s',
+    callDuration: '00:31',
+    connectorLabel: 'Floor map checked · Table 06 locked for 8:30 PM',
+    turns: [
+      {
+        id: 'b1',
+        speaker: 'Caller',
+        timestamp: '00:02',
+        text: '“Hey, can we get a corner table for six tonight around 8:30?”',
+      },
+      {
+        id: 'b2',
+        speaker: 'Passline AI',
+        timestamp: '00:06',
+        text: '“Table 06 is open at 8:30 PM for six guests. Would you need a high chair or allergy note?”',
+        annotation: 'Live floor capacity verified · 8:30 PM slot held',
+      },
+      {
+        id: 'b3',
+        speaker: 'Caller',
+        timestamp: '00:14',
+        text: '“Yes, one high chair please, and we’re celebrating a birthday.”',
+        annotation: 'Reservation #RSV-814 confirmed · SMS card dispatched',
+      },
+    ],
+    bookingCard: {
+      reservationId: 'RSV-814',
+      tableLabel: 'Table 06 · Corner Booth',
+      partySize: '6 Guests (+1 High Chair)',
+      timeSlot: 'Tonight · 8:30 PM IST',
+      guestNote: 'Birthday table · Welcome note flagged to host stand',
+      smsStatus: 'WhatsApp & SMS confirmation delivered',
+    },
+  },
   closed: {
     id: 'closed',
-    label: 'After-Hours Gate',
+    shortLabel: 'After-Hours',
+    label: 'After-Hours Trading Gate',
     storeStatus: 'closed',
     storeStatusLabel: 'Store Closed',
     callerTag: 'Incoming Call · +91 98••• ••204',
@@ -143,154 +198,93 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
   },
 }
 
-export const REALITY_CONTRAST = {
-  without: [
-    'Phone rings off the hook while three walk-in guests wait at the register',
-    'Cashier mishears “no onion” or forgets to ask garlic vs tzatziki',
-    'Handwritten ticket gets lost or re-entered into the POS between pans',
-    'Six callbacks in twenty minutes asking whether order 4092 is ready',
-  ],
-  with: [
-    'Every inbound call answered in 0.6s even when four callers ring at once',
-    'Required modifiers, sold-out items, and trading hours enforced from live store state',
-    'Order lands on the kitchen board and prints an 80mm ticket in under 2 seconds',
-    'Customer receives a live SMS link showing New, Preparing, and Ready',
-  ],
+export interface ProofMetric {
+  value: string
+  label: string
+  detail: string
 }
 
-export const REALITY_LEDGER = [
-  { metric: '100%', label: 'Calls answered during peak service' },
-  { metric: '0', label: 'Manual POS ticket re-entries' },
-  { metric: '100%', label: 'Live Menu accuracy' },
-  { metric: '<2s', label: 'Call confirmation to thermal printer' },
+export const PROOF_METRICS: ProofMetric[] = [
+  {
+    value: '0.6s',
+    label: 'Average pickup latency',
+    detail: 'Answers on first ring with zero IVR hold music',
+  },
+  {
+    value: '99.4%',
+    label: 'Modifier accuracy',
+    detail: 'Enforces required sauces, allergies & kitchen notes',
+  },
+  {
+    value: '48ms',
+    label: 'Kitchen & thermal push',
+    detail: 'WebSocket dispatch straight to KDS & 80mm Epson pass',
+  },
+  {
+    value: '0%',
+    label: 'Per-order commission',
+    detail: 'Flat monthly INR software rate — keep 100% of margins',
+  },
 ]
 
-export interface AnatomyStep {
-  id: string
-  stepNumber: string
-  timestamp: string
-  title: string
-  shortLabel: string
-  summary: string
-  callerBadge: string
-  callerQuote: string
-  callerNote: string
-  systemTitle: string
-  systemBadge: string
-  systemRows: { key: string; value: string; highlight?: 'sage' | 'ember' }[]
-  trackerPreview?: ('New' | 'Preparing' | 'Ready')[]
+export const REALITY_CONTRAST = {
+  without: [
+    'Phone rings off the hook while walk-in guests wait at the register',
+    'Cashier mishears modifiers or forgets to check sold-out dishes',
+    'Callbacks pile up asking whether takeaway or table orders are ready',
+  ],
+  with: [
+    'Concurrent calls answered in 0.6s for takeaway and table bookings',
+    'Walk-in guests scan a table QR to order straight from your Live Menu',
+    'Phone and table tickets route to the kitchen with automated billing',
+  ],
 }
 
-export const ANATOMY_STEPS: AnatomyStep[] = [
+export interface ScrollChapter {
+  id: ScrollChapterId
+  eyebrow: string
+  title: string
+  summary: string
+  badge: string
+  coreCapability: string
+}
+
+export const SCROLL_CHAPTERS: ScrollChapter[] = [
   {
-    id: 'hours',
-    stepNumber: '01',
-    timestamp: '00:01',
-    title: 'Checks Live Trading Hours',
-    shortLabel: 'Trading Hours',
+    id: 'voice',
+    eyebrow: 'Takeaway & table booking',
+    title: 'Voice Agent answers calls and books tables',
     summary:
-      'Before quoting a pickup window, Passline checks the venue’s real-time trading hours and kitchen cutoff. If the pass is closed, it never accepts an order.',
-    callerBadge: '0.6s answer · Live schedule gate',
-    callerQuote:
-      '“Thanks for calling Athena Grill. We’re open for pickup until 10:30 PM—what can I get started for you?”',
-    callerNote: 'Instant pickup with natural pacing instead of voicemail trees',
-    systemTitle: 'Venue Hours & Kitchen Cutoff Check',
-    systemBadge: 'Store Open',
-    systemRows: [
-      { key: 'Venue ID', value: 'athena-grill-indiranagar' },
-      { key: 'Local time', value: 'Fri 18:24:11 IST' },
-      { key: 'Kitchen window', value: '11:30 – 22:30 (Open)', highlight: 'sage' },
-      { key: 'Prep lead time', value: '20 min · Pickup 6:45 PM' },
-      { key: 'Guardrail', value: 'Closed-store order block armed' },
-    ],
+      'Passline checks live kitchen hours, picks up in 0.6s, recognizes repeat callers by +91 number, and books takeaway slots or dine-in tables without holding.',
+    badge: 'Table for 4 · 8:00 PM IST',
+    coreCapability: 'Table Booking & Billing',
   },
   {
-    id: 'menu',
-    stepNumber: '02',
-    timestamp: '00:11',
-    title: 'Queries Live Menu & Required Modifiers',
-    shortLabel: 'Live Menu',
+    id: 'qr',
+    eyebrow: 'Walk-in QR experience',
+    title: 'Walk-in guests scan table QR for the Live Menu',
     summary:
-      'Zero static PDFs. Passline queries your Live Menu graph via MCP, blocks sold-out items instantly, enforces every required modifier, and reads back the exact total.',
-    callerBadge: 'Live Menu query · Modifier enforcement',
-    callerQuote:
-      '“For the two lamb wraps—garlic or tzatziki sauce? And any kitchen notes before I lock in ₹861?”',
-    callerNote: 'Never guesses a price or skips a mandatory meat, sauce, or spice prompt',
-    systemTitle: 'MCP Live Menu & Stock Verification',
-    systemBadge: 'Menu Synced',
-    systemRows: [
-      { key: 'Line item', value: 'Lamb Souvlaki Wrap ×2 (₹640)' },
-      { key: 'Required modifier', value: 'Sauce: Garlic Sauce (Verified)', highlight: 'sage' },
-      { key: 'Kitchen note', value: 'Wrap #1: No onion' },
-      { key: 'Stock check', value: 'Halloumi Fries: Sold out · Lamb: In stock' },
-      { key: 'Exact total', value: '₹861 (incl. ₹41 GST)', highlight: 'ember' },
-    ],
-  },
-  {
-    id: 'caller',
-    stepNumber: '03',
-    timestamp: '00:26',
-    title: 'Recognizes Caller & Loyalty',
-    shortLabel: 'Caller ID & CRM',
-    summary:
-      'Returning callers are recognized by caller ID before they spell their name. Passline pulls past preferences, loyalty tier, and points balance automatically.',
-    callerBadge: 'Caller ID matched · Gold Regular',
-    callerQuote:
-      '“Welcome back, Sam—you’ve got 420 points on file. Shall I text the order tracker to this same mobile?”',
-    callerNote: 'Eliminates spelling names over kitchen noise and recognizes repeat guests',
-    systemTitle: 'Customer CRM & Loyalty Match',
-    systemBadge: 'CRM Linked',
-    systemRows: [
-      { key: 'Caller ID', value: '+91 98••• ••819 (Sam K.)' },
-      { key: 'Order history', value: '14 prior orders · Avg ₹780' },
-      { key: 'Loyalty tier', value: 'Gold Regular · 420 pts (+36 pending)', highlight: 'sage' },
-      { key: 'Saved preference', value: 'Garlic sauce, no onion' },
-      { key: 'SMS opt-in', value: 'Confirmed for live tracking link' },
-    ],
+      'Every table has a QR menu synced to the exact same Live Menu as your phone line. Sold-out items hide instantly so guests never order what the kitchen ran out of.',
+    badge: 'Zero app download · Live Menu',
+    coreCapability: 'Live Menu',
   },
   {
     id: 'kitchen',
-    stepNumber: '04',
-    timestamp: '00:38',
-    title: 'Fires Straight to Kitchen & Printer',
-    shortLabel: 'KDS & Thermal Print',
+    eyebrow: 'Unified kitchen dispatch',
+    title: 'Orders go straight to kitchen and thermal pass',
     summary:
-      'The moment the caller confirms, Passline creates the order over WebSocket on the kitchen display and spools a formatted 80mm thermal ticket with automatic retry.',
-    callerBadge: 'Order #4092 confirmed · 1.4s to pass',
-    callerQuote:
-      '“That’s locked in for 6:45 PM pickup at the counter, Sam.”',
-    callerNote: 'Zero counter re-entry so staff keep cooking and packing',
-    systemTitle: 'WebSocket KDS & Thermal Print Queue',
-    systemBadge: 'Printed to Kitchen',
-    systemRows: [
-      { key: 'Order ID', value: '#4092 · Phone AI' },
-      { key: 'KDS push', value: 'WebSocket ACK 48ms → Column: New', highlight: 'sage' },
-      { key: 'Printer 01', value: 'Epson TM-T88VII (Hot Pass) · 80mm' },
-      { key: 'Print status', value: 'Spooling complete · 0 retries', highlight: 'sage' },
-      { key: 'Failsafe', value: 'Auto-retry 3× + counter alert on paper out' },
-    ],
+      'Phone takeaway orders and walk-in QR dine-in orders land together on your Kitchen Display and print automatically on 80mm thermal dockets with zero re-entry.',
+    badge: 'WebSocket 48ms · Auto-retry print',
+    coreCapability: 'Kitchen & Thermal Queue',
   },
   {
-    id: 'sms',
-    stepNumber: '05',
-    timestamp: '00:44',
-    title: 'Texts Live Order Tracker',
-    shortLabel: 'Live SMS Tracker',
+    id: 'billing',
+    eyebrow: 'Billing & nightly close',
+    title: 'Automated table bills, GST & Z-Reports',
     summary:
-      'Passline sends an automated SMS confirmation with a live order-tracking link so customers watch progress without calling the counter back.',
-    callerBadge: 'Call ended · SMS dispatched',
-    callerQuote:
-      '[SMS] Athena Grill: Order #4092 confirmed (₹861). Ready ~6:45 PM. Track live: passline.link/o/4092',
-    callerNote: 'Stops “is my food ready yet” callback loops during peak service',
-    systemTitle: 'Twilio SMS & Real-Time Status Link',
-    systemBadge: 'SMS Sent',
-    systemRows: [
-      { key: 'Dispatch', value: 'Twilio SMS · Delivered in 0.9s', highlight: 'sage' },
-      { key: 'Tracking URL', value: 'passline.link/o/4092' },
-      { key: 'Sync source', value: 'Kitchen Board tap → instant customer view' },
-      { key: 'Callback load', value: 'Status check calls eliminated' },
-    ],
-    trackerPreview: ['New', 'Preparing', 'Ready'],
+      'Each table bill updates live as guests add dishes, calculates 5% GST in ₹, settles via UPI or card, and rolls every rupee into your nightly Z-Report.',
+    badge: 'Subtotal + 5% GST · UPI ready',
+    coreCapability: 'Customer CRM & Z-Reports',
   },
 ]
 
@@ -381,6 +375,19 @@ export const INITIAL_MENU_ITEMS: MenuSyncItem[] = [
   },
 ]
 
+export interface TableBillItem {
+  id: string
+  name: string
+  qty: number
+  unitPrice: number
+}
+
+export const INITIAL_TABLE_BILL_ITEMS: TableBillItem[] = [
+  { id: 'b1', name: 'Charcoal Chicken Plate', qty: 1, unitPrice: 490 },
+  { id: 'b2', name: 'Lamb Souvlaki Wrap', qty: 2, unitPrice: 320 },
+  { id: 'b3', name: 'Baklava Dessert', qty: 1, unitPrice: 130 },
+]
+
 export interface ZReportDay {
   day: string
   sales: number
@@ -397,6 +404,38 @@ export const Z_REPORT_WEEK: ZReportDay[] = [
   { day: 'Fri', sales: 64200, orders: 138, voiceShare: '74%', gst: '₹3,210' },
   { day: 'Sat', sales: 68400, orders: 145, voiceShare: '76%', gst: '₹3,420' },
   { day: 'Sun', sales: 49200, orders: 104, voiceShare: '71%', gst: '₹2,460' },
+]
+
+export interface VenuePlaceholder {
+  id: string
+  title: string
+  caption: string
+  ratioLabel: string
+  iconKey: 'qr' | 'printer' | 'kitchen'
+}
+
+export const VENUE_PLACEHOLDERS: VenuePlaceholder[] = [
+  {
+    id: 'qr-table',
+    title: 'Walk-In Table QR Standee',
+    caption: 'Guests scan at their table to browse the Live Menu and send orders straight to the kitchen.',
+    ratioLabel: '16:10 · 1600×1000',
+    iconKey: 'qr',
+  },
+  {
+    id: 'thermal-pass',
+    title: '80mm Hot-Pass Thermal Ticket',
+    caption: 'Your counter printer spools crisp, itemized phone and QR dockets with bold kitchen notes.',
+    ratioLabel: '16:10 · 1600×1000',
+    iconKey: 'printer',
+  },
+  {
+    id: 'kitchen-kds',
+    title: 'Kitchen Display in Service',
+    caption: 'Line cooks clear New, Preparing, and Ready tickets during peak dinner rush with zero re-entry.',
+    ratioLabel: '16:10 · 1600×1000',
+    iconKey: 'kitchen',
+  },
 ]
 
 export interface PricingTier {
@@ -480,4 +519,287 @@ export const CUSTOM_MODULE_OPTIONS: string[] = [
   'Direct-to-Kitchen Orders',
   'Table Bill & GST Management',
   'POS / Multi-Outlet Sync',
+]
+
+/* --- Platform Architecture Datasets --- */
+
+export interface PipelineStage {
+  step: string
+  name: string
+  latencyMs: number
+  summary: string
+  spec: string
+}
+
+export const ARCHITECTURE_PIPELINE: PipelineStage[] = [
+  {
+    step: '01',
+    name: 'SIP Telephony Edge',
+    latencyMs: 90,
+    summary: 'Picks up inbound calls on your existing +91 landline or Exotel/Knowlarity trunk with zero hold music.',
+    spec: 'Concurrent lines · Mumbai & Bengaluru PoPs',
+  },
+  {
+    step: '02',
+    name: 'Noise-Resilient Acoustic VAD',
+    latencyMs: 180,
+    summary: 'Isolates caller speech from street traffic and 90dB kitchen clatter while tuning to Indian accents.',
+    spec: 'Barge-in ready · Code-switched ASR',
+  },
+  {
+    step: '03',
+    name: 'Live Menu & Hours Grounding',
+    latencyMs: 210,
+    summary: 'Validates item availability, enforces mandatory modifiers (sauce, spice, size), and checks kitchen cutoff.',
+    spec: 'Zero hallucinations · Strict JSON schema',
+  },
+  {
+    step: '04',
+    name: 'KDS & 80mm Thermal Dispatch',
+    latencyMs: 120,
+    summary: 'Pushes formatted dockets over WebSocket to kitchen displays and ESC/POS thermal printers with retry.',
+    spec: 'ESC/POS native · SMS tracker webhook',
+  },
+]
+
+export interface LanguageSample {
+  id: 'english-in' | 'hinglish' | 'hindi' | 'tamil'
+  label: string
+  region: string
+  callerLine: string
+  aiReply: string
+  extractedJson: string
+}
+
+export const LANGUAGE_SAMPLES: LanguageSample[] = [
+  {
+    id: 'english-in',
+    label: 'Indian English',
+    region: 'Bengaluru · Mumbai',
+    callerLine: '“Hi, can I place a pickup order for two chicken biryani, less spicy, and one butter naan for 7:30?”',
+    aiReply: '“Got it—two Hyderabadi Chicken Biryani made mild, plus one Butter Naan for 7:30 PM pickup. Should I text the tracker to this number?”',
+    extractedJson: `{
+  "intent": "takeaway_order",
+  "pickup_time": "19:30 IST",
+  "items": [
+    { "sku": "chicken_biryani", "qty": 2, "spice": "mild" },
+    { "sku": "butter_naan", "qty": 1 }
+  ],
+  "total_inr": 765,
+  "gst_5pct": 36
+}`,
+  },
+  {
+    id: 'hinglish',
+    label: 'Hinglish',
+    region: 'Delhi NCR · Pune',
+    callerLine: '“Bhaiya, ek Paneer Tikka Roll aur do Masala Lemonade pack kar do, 20 minute mein aa raha hoon.”',
+    aiReply: '“Bilkul, ek Paneer Tikka Roll aur do Masala Lemonade 20 minute mein ready milenge. Mint chutney extra chahiye ya regular?”',
+    extractedJson: `{
+  "intent": "takeaway_order",
+  "pickup_eta_min": 20,
+  "items": [
+    { "sku": "paneer_tikka_roll", "qty": 1, "pending_modifier": "chutney" },
+    { "sku": "masala_lemonade", "qty": 2 }
+  ],
+  "caller_lang": "hi-en"
+}`,
+  },
+  {
+    id: 'hindi',
+    label: 'Hindi',
+    region: 'Jaipur · Lucknow',
+    callerLine: '“Aaj raat aath baje ke liye chaar logon ki table mil jayegi kya? Bahar seating ho toh achha rahega.”',
+    aiReply: '“Ji haan, aaj raat 8:00 PM par chaar logon ke liye patio table available hai. Kya main aapke naam se reserve kar doon?”',
+    extractedJson: `{
+  "intent": "table_reservation",
+  "party_size": 4,
+  "time_slot": "20:00 IST",
+  "zone_preference": "patio_outdoor",
+  "status": "slot_held"
+}`,
+  },
+  {
+    id: 'tamil',
+    label: 'Tamil / Regional',
+    region: 'Chennai · Coimbatore',
+    callerLine: '“Two ghee roast, one filter coffee parcel pannunga, naan 8 mani-kku vandhu eduthukaren.”',
+    aiReply: '“Sure—two Ghee Roast Dosa and one Filter Coffee packed for 8:00 PM pickup. Sambar and coconut chutney included.”',
+    extractedJson: `{
+  "intent": "takeaway_order",
+  "pickup_time": "20:00 IST",
+  "items": [
+    { "sku": "ghee_roast_dosa", "qty": 2 },
+    { "sku": "filter_coffee_parcel", "qty": 1 }
+  ],
+  "caller_lang": "ta-en"
+}`,
+  },
+]
+
+export interface HardwareGroup {
+  category: string
+  items: { name: string; detail: string }[]
+}
+
+export const HARDWARE_COMPATIBILITY: HardwareGroup[] = [
+  {
+    category: '80mm Thermal Printers',
+    items: [
+      { name: 'Epson TM-T88VII / TM-m30II', detail: 'LAN, USB & Bluetooth ESC/POS' },
+      { name: 'Star Micronics TSP143III', detail: 'Auto-cut + kitchen buzzer trigger' },
+      { name: 'TVS Electronics RP-3200', detail: 'Direct local print-bridge daemon' },
+    ],
+  },
+  {
+    category: 'Kitchen Displays (KDS)',
+    items: [
+      { name: 'Any iPad / Android Tablet', detail: 'Browser WebSocket app · 48ms push' },
+      { name: 'Wall-Mounted Touch Monitors', detail: 'High-contrast dark mode for steam/heat' },
+      { name: 'Multi-Station Routing', detail: 'Split Grill, Fry & Bar tickets automatically' },
+    ],
+  },
+  {
+    category: 'Indian Telephony & SIP',
+    items: [
+      { name: 'Keep Your Existing +91 Number', detail: 'Conditional or busy-call forwarding in 5 mins' },
+      { name: 'Exotel & Knowlarity Trunks', detail: 'Native concurrent call bursting' },
+      { name: 'Tata Tele & Jio SIP PRI', detail: 'Enterprise multi-outlet failover' },
+    ],
+  },
+  {
+    category: 'Billing, UPI & POS',
+    items: [
+      { name: 'Dynamic UPI QR on Table Bills', detail: 'GPay, PhonePe, Paytm instant settle' },
+      { name: 'GST 5% & Split-Bill Ready', detail: 'HSN/SAC compliant thermal & SMS receipts' },
+      { name: 'Petpooja / Custom POS Webhook', detail: 'Two-way item stock & Z-Report sync' },
+    ],
+  },
+]
+
+/* --- Floor Experience Simulator Data --- */
+
+export interface QrSimulatorDish {
+  id: string
+  name: string
+  category: 'Wraps' | 'Mains' | 'Sides' | 'Desserts'
+  price: number
+  prepMins: number
+  tag: string
+  description: string
+}
+
+export const INTERACTIVE_QR_DISHES: QrSimulatorDish[] = [
+  {
+    id: 'qr-wrap',
+    name: 'Lamb Souvlaki Wrap',
+    category: 'Wraps',
+    price: 320,
+    prepMins: 8,
+    tag: 'Bestseller',
+    description: 'Char-grilled lamb strips, warm pita, roasted garlic toum, crisp greens.',
+  },
+  {
+    id: 'qr-chicken',
+    name: 'Charcoal Chicken Plate',
+    category: 'Mains',
+    price: 490,
+    prepMins: 14,
+    tag: 'Chef Pass',
+    description: 'Half heritage bird over lemon oregano coals with charred sourdough pita.',
+  },
+  {
+    id: 'qr-halloumi',
+    name: 'Crispy Halloumi Fries',
+    category: 'Sides',
+    price: 260,
+    prepMins: 6,
+    tag: 'Vegetarian',
+    description: 'Golden Cypriot cheese batons dusted with za’atar and pomegranate glaze.',
+  },
+  {
+    id: 'qr-chips',
+    name: 'Large Seasoned Chips',
+    category: 'Sides',
+    price: 180,
+    prepMins: 5,
+    tag: 'Crisp',
+    description: 'Hand-cut twice-fried potatoes tossed in house rosemary chicken salt.',
+  },
+  {
+    id: 'qr-pita',
+    name: 'Garlic Butter Pita (2 pcs)',
+    category: 'Sides',
+    price: 90,
+    prepMins: 4,
+    tag: 'Add-on',
+    description: 'Wood-fired blistered flatbread brushed with confit garlic butter.',
+  },
+  {
+    id: 'qr-baklava',
+    name: 'Pistachio Baklava',
+    category: 'Desserts',
+    price: 130,
+    prepMins: 2,
+    tag: 'Sweet',
+    description: 'Forty crisp phyllo layers soaked in wildflower honey and crushed pistachio.',
+  },
+]
+
+/* --- Pricing FAQs & Contact Onboarding --- */
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export const PRICING_FAQS: FaqItem[] = [
+  {
+    question: 'Do we have to change our existing restaurant phone number?',
+    answer:
+      'No. You keep the exact +91 number printed on your menus, Google Maps profile, and carry bags. You can route all calls to Passline or forward only when your counter line is busy or unanswered after two rings.',
+  },
+  {
+    question: 'How well does Passline handle noisy kitchens and Indian accents?',
+    answer:
+      'Passline runs custom acoustic voice-activity detection trained on bustling Indian restaurant counters, paired with code-switched Indian English, Hinglish, Hindi, and regional phrasing so callers speak naturally.',
+  },
+  {
+    question: 'What happens when a dish runs out mid-service?',
+    answer:
+      'Tap the dish once on your Live Menu or Kitchen Display. Within 0.2 seconds it stops being offered on the phone line and automatically hides on every walk-in Table QR menu.',
+  },
+  {
+    question: 'Does Passline charge any commission per order or per table?',
+    answer:
+      'Zero. You pay a predictable monthly software rate per outlet (₹7,999 for Voice Agent or ₹14,999 for Voice + QR Menu & Billing). Every rupee of revenue stays in your register.',
+  },
+  {
+    question: 'What if our restaurant Wi-Fi drops during dinner rush?',
+    answer:
+      'Our local thermal print bridge buffers pending tickets and supports 4G LTE dongle failover so phone orders continue landing cleanly on your 80mm Epson pass.',
+  },
+  {
+    question: 'How fast can The Velnix team take our outlet live?',
+    answer:
+      'Most single-outlet restaurants go live within 48 hours—we ingest your menu PDF/POS items, configure modifiers and trading hours, test thermal dockets, and run live call rehearsals with your manager.',
+  },
+]
+
+export const ONBOARDING_TIMELINE = [
+  {
+    window: 'Hour 0 — 4',
+    title: 'Menu & Trading Hours Ingestion',
+    detail: 'Send us your menu PDF or POS export. We configure items, mandatory modifiers, GST rules, and cutoff times.',
+  },
+  {
+    window: 'Day 1',
+    title: 'Accent & Custom Voice Calibration',
+    detail: 'We test dish pronunciation (regional dishes, combos, house specials) on a private sandbox phone line.',
+  },
+  {
+    window: 'Day 2',
+    title: 'Call Forwarding & 80mm Pass Live',
+    detail: 'Pair your thermal printer & Table QR standees, activate call forwarding, and watch Friday rush flow.',
+  },
 ]
