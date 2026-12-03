@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Check, PhoneCall, Printer, RotateCcw, ShieldAlert } from 'lucide-react'
-import { HERO_SCENARIOS, type HeroScenarioId } from '../data/passlineData'
+import { HERO_SCENARIOS, type HeroScenarioId, type PlanOptionId } from '../data/passlineData'
 
 interface HeroSectionProps {
-  onOpenDemo: (tier?: string) => void
+  onOpenDemo: (planId?: PlanOptionId) => void
   replaySignal: number
 }
 
@@ -72,9 +72,9 @@ export function HeroSection({ onOpenDemo, replaySignal }: HeroSectionProps) {
           </h1>
 
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[#625850] sm:text-base">
-            Passline answers dinner-rush calls in under a second with natural voice, takes accurate
-            orders against your live menu, prints straight to the kitchen, and texts customers a
-            live tracking link.
+            Passline answers dinner-rush calls in under a second to take takeaway orders and book
+            tables against your Live Menu, powers walk-in QR menus straight to the kitchen, and
+            manages billing automatically.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">

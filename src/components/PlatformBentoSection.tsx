@@ -44,7 +44,7 @@ export function PlatformBentoSection() {
         if (item.id !== id) return item
         const nextStock = !item.inStock
         setSyncBadge(
-          `${item.name} marked ${nextStock ? 'Live' : '86’d'} · Synced to Voice AI in 0.2s`,
+          `${item.name} marked ${nextStock ? 'Live' : 'Sold Out'} · Synced to Voice AI in 0.2s`,
         )
         return { ...item, inStock: nextStock }
       }),
@@ -84,8 +84,8 @@ export function PlatformBentoSection() {
             Every surface your kitchen and counter run on, under one roof
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#625850]">
-            Test any control below—advance a kitchen ticket, 86 an item on the menu, or inspect a
-            Saturday Z-Report. Everything stays synchronized in real time.
+            Test any control below—advance a kitchen ticket, mark an item sold out on the Live Menu,
+            or inspect a Saturday Z-Report. Everything stays synchronized in real time.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export function PlatformBentoSection() {
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <span className="font-mono text-xs text-[#8F847A]">01 · Live KDS board</span>
+                    <span className="font-mono text-xs text-[#8F847A]">Live KDS board</span>
                     <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
                       Live Orders &amp; Kitchen Flow
                     </h3>
@@ -205,10 +205,10 @@ export function PlatformBentoSection() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="font-mono text-xs text-[#8F847A]">
-                      02 · Live menu &amp; modifiers
+                      Live Menu &amp; modifiers
                     </span>
                     <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
-                      Instant 86 &amp; CSV Sync
+                      Live Menu
                     </h3>
                   </div>
                   <span className="inline-flex items-center gap-2 rounded-md border border-[#1C1613]/10 bg-[#FAF7F2] px-2.5 py-1 font-mono text-[11px] text-[#625850]">
@@ -261,7 +261,7 @@ export function PlatformBentoSection() {
                             item.inStock ? 'bg-[#2E6F4E]' : 'bg-[#8F847A]'
                           }`}
                         />
-                        {item.inStock ? 'Live' : '86’d'}
+                        {item.inStock ? 'Live' : 'Sold Out'}
                       </button>
                     </div>
                   ))}
@@ -282,7 +282,7 @@ export function PlatformBentoSection() {
             {/* Card 3: Automated Thermal Printing (5 cols) */}
             <div className="flex flex-col justify-between rounded-2xl border border-[#1C1613]/10 bg-white p-6 shadow-[0_1px_2px_rgba(28,22,19,0.04)] lg:col-span-5">
               <div>
-                <span className="font-mono text-xs text-[#8F847A]">03 · Thermal print daemon</span>
+                <span className="font-mono text-xs text-[#8F847A]">Thermal print daemon</span>
                 <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
                   Automated Thermal Printing
                 </h3>
@@ -364,7 +364,7 @@ export function PlatformBentoSection() {
             <div className="flex flex-col justify-between rounded-2xl border border-[#1C1613]/10 bg-white p-6 shadow-[0_1px_2px_rgba(28,22,19,0.04)] lg:col-span-7">
               <div>
                 <span className="font-mono text-xs text-[#8F847A]">
-                  04 · Caller CRM, loyalty &amp; SMS
+                  Caller CRM, loyalty &amp; SMS
                 </span>
                 <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
                   Knows your regulars before they say their name
@@ -381,7 +381,7 @@ export function PlatformBentoSection() {
                       <div>
                         <div className="text-sm font-medium text-[#1C1613]">Sam K.</div>
                         <div className="font-mono text-xs tabular-nums text-[#8F847A]">
-                          +61 4•• ••• 819
+                          +91 98••• ••819
                         </div>
                       </div>
                       <span className="rounded-md border border-[#1C1613]/15 bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1C1613]">
@@ -391,7 +391,7 @@ export function PlatformBentoSection() {
                     <div className="mt-3 space-y-2 font-mono text-xs tabular-nums">
                       <div className="flex justify-between gap-2">
                         <span className="text-[#8F847A]">Lifetime orders</span>
-                        <span className="font-medium text-[#1C1613]">15 ($524)</span>
+                        <span className="font-medium text-[#1C1613]">15 (₹11,700)</span>
                       </div>
                       <div className="flex justify-between gap-2">
                         <span className="text-[#8F847A]">Usual modifier</span>
@@ -399,7 +399,7 @@ export function PlatformBentoSection() {
                       </div>
                       <div className="flex justify-between gap-2">
                         <span className="text-[#8F847A]">Reward status</span>
-                        <span className="font-medium text-[#2E6F4E]">$10 credit unlocked</span>
+                        <span className="font-medium text-[#2E6F4E]">₹250 credit unlocked</span>
                       </div>
                     </div>
                   </div>
@@ -417,7 +417,7 @@ export function PlatformBentoSection() {
                       </div>
                       <div className="mt-3 rounded-lg border border-[#1C1613]/10 bg-white p-3 text-xs leading-relaxed text-[#1C1613]">
                         Athena Grill: Order <span className="font-mono font-medium">#4092</span>{' '}
-                        confirmed ($36.50). Ready ~6:45 PM. Track:{' '}
+                        confirmed (₹861). Ready ~6:45 PM. Track:{' '}
                         <span className="font-mono text-[#1C1613] underline decoration-[#1C1613]/30">
                           passline.link/o/4092
                         </span>
@@ -462,7 +462,7 @@ export function PlatformBentoSection() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <span className="font-mono text-xs text-[#8F847A]">
-                      05 · Analytics &amp; Z-Reports
+                      Analytics &amp; Z-Reports
                     </span>
                     <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
                       End-of-Day Z-Reports &amp; Voice Share
@@ -471,7 +471,7 @@ export function PlatformBentoSection() {
                   <div className="rounded-lg border border-[#1C1613]/10 bg-[#FAF7F2] px-3 py-2 text-right font-mono tabular-nums">
                     <div className="text-[11px] text-[#8F847A]">{activeDay.day} net sales</div>
                     <div className="text-sm font-medium text-[#1C1613]">
-                      ${activeDay.sales.toLocaleString()}
+                      ₹{activeDay.sales.toLocaleString('en-IN')}
                     </div>
                   </div>
                 </div>
@@ -502,7 +502,7 @@ export function PlatformBentoSection() {
                           type="button"
                           onClick={() => setSelectedDayIdx(idx)}
                           className="group relative z-10 flex h-full min-w-0 flex-1 cursor-pointer flex-col items-center justify-end gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C84B24]"
-                          aria-label={`${day.day}: $${day.sales.toLocaleString()} sales, ${day.orders} orders`}
+                          aria-label={`${day.day}: ₹${day.sales.toLocaleString('en-IN')} sales, ${day.orders} orders`}
                         >
                           <span
                             className={`hidden font-mono text-[11px] tabular-nums transition-opacity duration-150 sm:block ${
@@ -511,7 +511,7 @@ export function PlatformBentoSection() {
                                 : 'text-[#8F847A] opacity-0 group-hover:opacity-100 sm:opacity-100'
                             }`}
                           >
-                            ${day.sales.toLocaleString()}
+                            ₹{day.sales.toLocaleString('en-IN')}
                           </span>
                           <div className="flex w-full flex-1 items-end">
                             <div
@@ -566,7 +566,7 @@ export function PlatformBentoSection() {
             {/* Card 6: One-Sentence Human Handoff (5 cols) */}
             <div className="flex flex-col justify-between rounded-2xl border border-[#1C1613]/10 bg-white p-6 shadow-[0_1px_2px_rgba(28,22,19,0.04)] lg:col-span-5">
               <div>
-                <span className="font-mono text-xs text-[#8F847A]">06 · Escalation protocol</span>
+                <span className="font-mono text-xs text-[#8F847A]">Escalation protocol</span>
                 <h3 className="mt-1 text-xl font-medium text-[#1C1613]">
                   One-Sentence Human Handoff
                 </h3>

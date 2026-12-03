@@ -8,14 +8,19 @@ import { UnifiedEngineSection } from './components/UnifiedEngineSection'
 import { PricingSection } from './components/PricingSection'
 import { FooterCtaSection } from './components/FooterCtaSection'
 import { DemoModal } from './components/DemoModal'
+import { type PlanOptionId } from './data/passlineData'
 
 export function App() {
   const [demoOpen, setDemoOpen] = useState(false)
-  const [selectedTier, setSelectedTier] = useState<string | undefined>(undefined)
+  const [selectedPlan, setSelectedPlan] = useState<PlanOptionId>('voice-qr-billing')
+  const [initialCustomModules, setInitialCustomModules] = useState<string[]>([])
   const [replaySignal, setReplaySignal] = useState(0)
 
-  const handleOpenDemo = (tier?: string) => {
-    setSelectedTier(tier)
+  const handleOpenDemo = (planId?: PlanOptionId, customModules?: string[]) => {
+    if (planId) {
+      setSelectedPlan(planId)
+    }
+    setInitialCustomModules(customModules ?? [])
     setDemoOpen(true)
   }
 
@@ -29,7 +34,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1C1613]">
-      <Navbar onOpenDemo={handleOpenDemo} />
+      <Navbar onOpenDemo={() => handleOpenDemo()} />
 
       <main>
         <HeroSection onOpenDemo={handleOpenDemo} replaySignal={replaySignal} />
@@ -41,13 +46,14 @@ export function App() {
       </main>
 
       <FooterCtaSection
-        onOpenDemo={handleOpenDemo}
+        onOpenDemo={() => handleOpenDemo()}
         onTestVoiceCashier={handleTestVoiceCashier}
       />
 
       <DemoModal
         open={demoOpen}
-        initialTier={selectedTier}
+        initialPlan={selectedPlan}
+        initialCustomModules={initialCustomModules}
         onClose={() => setDemoOpen(false)}
       />
     </div>

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
+import { type PlanOptionId } from '../data/passlineData'
+
 interface NavbarProps {
-  onOpenDemo: (tier?: string) => void
+  onOpenDemo: (planId?: PlanOptionId) => void
 }
 
 export function Navbar({ onOpenDemo }: NavbarProps) {

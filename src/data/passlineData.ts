@@ -1,5 +1,7 @@
 export type HeroScenarioId = 'rush' | 'closed'
 
+export type PlanOptionId = 'voice-only' | 'voice-qr-billing' | 'custom'
+
 export interface TranscriptTurn {
   id: string
   speaker: 'Caller' | 'Passline AI'
@@ -54,10 +56,10 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
     storeStatus: 'open',
     storeStatusLabel: 'Store Open',
     callerTag: 'Returning Caller · Sam K.',
-    callerMeta: '420 pts · Gold Regular · +61 4•• ••• 819',
+    callerMeta: '420 pts · Gold Regular · +91 98••• ••819',
     pickupLatency: '0.6s',
     callDuration: '00:44',
-    connectorLabel: 'Live menu verified · Order #4092 created',
+    connectorLabel: 'Live Menu verified · Order #4092 created',
     turns: [
       {
         id: 't1',
@@ -77,7 +79,7 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
         speaker: 'Caller',
         timestamp: '00:15',
         text: '“Garlic on both, no onion on one. Same mobile for the text link.”',
-        annotation: 'Verified $36.50 · Pickup 6:45 PM · SMS tracker queued',
+        annotation: 'Verified ₹861 · Pickup 6:45 PM · SMS tracker queued',
       },
     ],
     ticket: {
@@ -88,20 +90,20 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
         {
           qty: 2,
           name: 'Lamb Souvlaki Wrap',
-          price: '$29.00',
+          price: '₹640',
           modifiers: ['+ Garlic Sauce (x2)'],
           note: '** NO ONION (x1) **',
         },
         {
           qty: 1,
           name: 'Large Seasoned Chips',
-          price: '$7.50',
+          price: '₹180',
           modifiers: ['+ Chicken Salt'],
         },
       ],
-      subtotal: '$33.18',
-      gst: '$3.32',
-      total: '$36.50',
+      subtotal: '₹820',
+      gst: '₹41',
+      total: '₹861',
       loyaltyEarned: '+36 PTS → 456 PTS',
       stamps: ['Printed to kitchen', 'SMS tracking sent'],
     },
@@ -111,7 +113,7 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
     label: 'After-Hours Gate',
     storeStatus: 'closed',
     storeStatusLabel: 'Store Closed',
-    callerTag: 'Incoming Call · +61 4•• ••• 204',
+    callerTag: 'Incoming Call · +91 98••• ••204',
     callerMeta: 'Called Fri 11:18 PM · Outside Kitchen Hours',
     pickupLatency: '0.5s',
     callDuration: '00:19',
@@ -132,7 +134,7 @@ export const HERO_SCENARIOS: Record<HeroScenarioId, HeroScenario> = {
       },
     ],
     closedGate: {
-      timestamp: 'FRI 23:18:04 AEST',
+      timestamp: 'FRI 23:18:04 IST',
       rule: 'Trading hours check: Closed',
       kitchenHours: '11:30 AM – 10:30 PM',
       reopensAt: 'Tomorrow 11:30 AM',
@@ -150,7 +152,7 @@ export const REALITY_CONTRAST = {
   ],
   with: [
     'Every inbound call answered in 0.6s even when four callers ring at once',
-    'Required modifiers, 86’d items, and trading hours enforced from live store state',
+    'Required modifiers, sold-out items, and trading hours enforced from live store state',
     'Order lands on the kitchen board and prints an 80mm ticket in under 2 seconds',
     'Customer receives a live SMS link showing New, Preparing, and Ready',
   ],
@@ -159,7 +161,7 @@ export const REALITY_CONTRAST = {
 export const REALITY_LEDGER = [
   { metric: '100%', label: 'Calls answered during peak service' },
   { metric: '0', label: 'Manual POS ticket re-entries' },
-  { metric: '100%', label: 'Live menu & 86’d accuracy' },
+  { metric: '100%', label: 'Live Menu accuracy' },
   { metric: '<2s', label: 'Call confirmation to thermal printer' },
 ]
 
@@ -195,8 +197,8 @@ export const ANATOMY_STEPS: AnatomyStep[] = [
     systemTitle: 'Venue Hours & Kitchen Cutoff Check',
     systemBadge: 'Store Open',
     systemRows: [
-      { key: 'Venue ID', value: 'athena-grill-fitzroy' },
-      { key: 'Local time', value: 'Fri 18:24:11 AEST' },
+      { key: 'Venue ID', value: 'athena-grill-indiranagar' },
+      { key: 'Local time', value: 'Fri 18:24:11 IST' },
       { key: 'Kitchen window', value: '11:30 – 22:30 (Open)', highlight: 'sage' },
       { key: 'Prep lead time', value: '20 min · Pickup 6:45 PM' },
       { key: 'Guardrail', value: 'Closed-store order block armed' },
@@ -209,19 +211,19 @@ export const ANATOMY_STEPS: AnatomyStep[] = [
     title: 'Queries Live Menu & Required Modifiers',
     shortLabel: 'Live Menu',
     summary:
-      'Zero static PDFs. Passline queries your live menu graph via MCP, blocks 86’d items instantly, enforces every required modifier, and reads back the exact subtotal.',
-    callerBadge: 'Live menu query · Modifier enforcement',
+      'Zero static PDFs. Passline queries your Live Menu graph via MCP, blocks sold-out items instantly, enforces every required modifier, and reads back the exact total.',
+    callerBadge: 'Live Menu query · Modifier enforcement',
     callerQuote:
-      '“For the two lamb wraps—garlic or tzatziki sauce? And any kitchen notes before I lock in $36.50?”',
+      '“For the two lamb wraps—garlic or tzatziki sauce? And any kitchen notes before I lock in ₹861?”',
     callerNote: 'Never guesses a price or skips a mandatory meat, sauce, or spice prompt',
     systemTitle: 'MCP Live Menu & Stock Verification',
     systemBadge: 'Menu Synced',
     systemRows: [
-      { key: 'Line item', value: 'Lamb Souvlaki Wrap ×2 ($29.00)' },
+      { key: 'Line item', value: 'Lamb Souvlaki Wrap ×2 (₹640)' },
       { key: 'Required modifier', value: 'Sauce: Garlic Sauce (Verified)', highlight: 'sage' },
       { key: 'Kitchen note', value: 'Wrap #1: No onion' },
-      { key: 'Stock check', value: 'Halloumi Fries: 86’d · Lamb: In stock' },
-      { key: 'Exact total', value: '$36.50 (incl. $3.32 GST)', highlight: 'ember' },
+      { key: 'Stock check', value: 'Halloumi Fries: Sold out · Lamb: In stock' },
+      { key: 'Exact total', value: '₹861 (incl. ₹41 GST)', highlight: 'ember' },
     ],
   },
   {
@@ -239,8 +241,8 @@ export const ANATOMY_STEPS: AnatomyStep[] = [
     systemTitle: 'Customer CRM & Loyalty Match',
     systemBadge: 'CRM Linked',
     systemRows: [
-      { key: 'Caller ID', value: '+61 4•• ••• 819 (Sam K.)' },
-      { key: 'Order history', value: '14 prior orders · Avg $34.80' },
+      { key: 'Caller ID', value: '+91 98••• ••819 (Sam K.)' },
+      { key: 'Order history', value: '14 prior orders · Avg ₹780' },
       { key: 'Loyalty tier', value: 'Gold Regular · 420 pts (+36 pending)', highlight: 'sage' },
       { key: 'Saved preference', value: 'Garlic sauce, no onion' },
       { key: 'SMS opt-in', value: 'Confirmed for live tracking link' },
@@ -278,7 +280,7 @@ export const ANATOMY_STEPS: AnatomyStep[] = [
       'Passline sends an automated SMS confirmation with a live order-tracking link so customers watch progress without calling the counter back.',
     callerBadge: 'Call ended · SMS dispatched',
     callerQuote:
-      '[SMS] Athena Grill: Order #4092 confirmed ($36.50). Ready ~6:45 PM. Track live: passline.link/o/4092',
+      '[SMS] Athena Grill: Order #4092 confirmed (₹861). Ready ~6:45 PM. Track live: passline.link/o/4092',
     callerNote: 'Stops “is my food ready yet” callback loops during peak service',
     systemTitle: 'Twilio SMS & Real-Time Status Link',
     systemBadge: 'SMS Sent',
@@ -295,7 +297,7 @@ export const ANATOMY_STEPS: AnatomyStep[] = [
 export interface KdsOrder {
   id: string
   customer: string
-  channel: 'Phone AI' | 'Walk-in'
+  channel: 'Phone AI' | 'Walk-in QR'
   time: string
   summary: string
   note?: string
@@ -316,8 +318,8 @@ export const INITIAL_KDS_ORDERS: KdsOrder[] = [
   },
   {
     id: '#4091',
-    customer: 'Maya R.',
-    channel: 'Phone AI',
+    customer: 'Table 04',
+    channel: 'Walk-in QR',
     time: '18:19',
     summary: '1× Chicken Plate, 2× Pita, Baklava',
     status: 'Preparing',
@@ -349,32 +351,32 @@ export const INITIAL_MENU_ITEMS: MenuSyncItem[] = [
     id: 'm1',
     name: 'Lamb Souvlaki Wrap',
     category: 'Wraps',
-    price: '$14.50',
-    modifiers: '3 required · Sauce, Salad, Extra',
+    price: '₹320',
+    modifiers: 'Required · Sauce, Salad, Extra',
     inStock: true,
   },
   {
     id: 'm2',
     name: 'Charcoal Chicken Plate',
     category: 'Mains',
-    price: '$24.00',
-    modifiers: '2 required · Side, Sauce',
+    price: '₹490',
+    modifiers: 'Required · Side, Sauce',
     inStock: true,
   },
   {
     id: 'm3',
     name: 'Crispy Halloumi Fries',
     category: 'Sides',
-    price: '$11.50',
-    modifiers: '1 required · Dip',
+    price: '₹260',
+    modifiers: 'Required · Dip',
     inStock: false,
   },
   {
     id: 'm4',
     name: 'Large Seasoned Chips',
     category: 'Sides',
-    price: '$7.50',
-    modifiers: '1 required · Salt',
+    price: '₹180',
+    modifiers: 'Required · Salt',
     inStock: true,
   },
 ]
@@ -388,20 +390,22 @@ export interface ZReportDay {
 }
 
 export const Z_REPORT_WEEK: ZReportDay[] = [
-  { day: 'Mon', sales: 1840, orders: 54, voiceShare: '61%', gst: '$167' },
-  { day: 'Tue', sales: 2120, orders: 63, voiceShare: '64%', gst: '$193' },
-  { day: 'Wed', sales: 2490, orders: 72, voiceShare: '66%', gst: '$226' },
-  { day: 'Thu', sales: 3180, orders: 91, voiceShare: '69%', gst: '$289' },
-  { day: 'Fri', sales: 4860, orders: 138, voiceShare: '74%', gst: '$442' },
-  { day: 'Sat', sales: 5120, orders: 145, voiceShare: '76%', gst: '$465' },
-  { day: 'Sun', sales: 3640, orders: 104, voiceShare: '71%', gst: '$331' },
+  { day: 'Mon', sales: 24800, orders: 54, voiceShare: '61%', gst: '₹1,240' },
+  { day: 'Tue', sales: 28600, orders: 63, voiceShare: '64%', gst: '₹1,430' },
+  { day: 'Wed', sales: 33400, orders: 72, voiceShare: '66%', gst: '₹1,670' },
+  { day: 'Thu', sales: 42600, orders: 91, voiceShare: '69%', gst: '₹2,130' },
+  { day: 'Fri', sales: 64200, orders: 138, voiceShare: '74%', gst: '₹3,210' },
+  { day: 'Sat', sales: 68400, orders: 145, voiceShare: '76%', gst: '₹3,420' },
+  { day: 'Sun', sales: 49200, orders: 104, voiceShare: '71%', gst: '₹2,460' },
 ]
 
 export interface PricingTier {
+  id: PlanOptionId
   name: string
   audience: string
   price: string
   cadence: string
+  shortSummary: string
   description: string
   cta: string
   featured?: boolean
@@ -410,54 +414,70 @@ export interface PricingTier {
 
 export const PRICING_TIERS: PricingTier[] = [
   {
-    name: 'Single Venue',
-    audience: 'Independent takeaways & dine-in kitchens',
-    price: '$249',
-    cadence: '/ month per venue',
+    id: 'voice-only',
+    name: 'Voice Agent',
+    audience: 'Takeaway orders & table bookings',
+    price: '₹7,999',
+    cadence: '/ month per outlet',
+    shortSummary: 'AI voice agent to take takeaway orders and book tables',
     description:
-      'Replace missed dinner-rush calls with one dedicated AI phone cashier connected to your menu and thermal printer.',
-    cta: 'Start Pilot',
+      'Dedicated AI voice agent that answers every call, takes accurate takeaway orders against your Live Menu, and books dine-in tables automatically.',
+    cta: 'Select Voice Agent',
     features: [
-      'Unlimited concurrent inbound voice calls',
-      'Live menu, modifier & 86’d instant sync',
-      'Automated trading hours gate',
+      'AI voice agent for takeaway & pickup orders',
+      'Automated dine-in table booking & confirmation',
+      'Live Menu, modifier & instant stock sync',
+      'Automated trading hours & kitchen cutoff gate',
       'Live Kitchen Display + 80mm thermal auto-print',
       'Caller ID recognition, loyalty & live SMS tracker',
-      'Daily Z-Report & CSV menu bulk import',
     ],
   },
   {
-    name: 'Multi-Location',
-    audience: 'Growing hospitality groups (2–15 venues)',
-    price: '$599',
-    cadence: '/ month · up to 3 venues',
+    id: 'voice-qr-billing',
+    name: 'Voice Agent + QR Menu & Billing',
+    audience: 'Voice + walk-in QR ordering & bills',
+    price: '₹14,999',
+    cadence: '/ month per outlet',
+    shortSummary: 'Voice agent + walk-in QR online menu, direct kitchen orders & table billing',
     description:
-      'Centralized menu governance, cross-store caller loyalty, and per-venue kitchen routing from one operations workspace.',
-    cta: 'Book Group Demo',
+      'Everything in Voice Agent plus an online QR menu for walk-in customers—guests scan at the table, orders go directly to the kitchen, and bills are managed automatically.',
+    cta: 'Select Voice + QR System',
     featured: true,
     features: [
-      'Everything in Single Venue across all sites',
-      'Shared customer loyalty & CRM across locations',
-      'Group-wide menu templates with store overrides',
-      'Multi-printer routing & offline alert escalation',
-      'Targeted SMS re-engagement campaigns',
-      'Priority onboarding & voice tuning by The Velnix',
+      'Everything in Voice Agent (takeaway & table booking)',
+      'Walk-in guests scan table QR to browse your Live Menu',
+      'QR dine-in orders go directly to kitchen & thermal printer',
+      'Automated table bill management, split bills & GST',
+      'Single Live Menu synced across phone & QR tables',
+      'Unified Z-Reports across takeaway & dine-in sales',
     ],
   },
   {
-    name: 'Enterprise & Custom',
-    audience: 'Franchises & high-volume restaurant groups',
+    id: 'custom',
+    name: 'Customize What You Need',
+    audience: 'Tailored to your restaurant',
     price: 'Custom',
-    cadence: 'tailored rollout',
+    cadence: 'built around your workflow',
+    shortSummary: 'Pick only the modules you need or request a custom restaurant setup',
     description:
-      'Bespoke POS bridges, custom brand voice direction, SLA guarantees, and dedicated engineering support from The Velnix.',
-    cta: 'Talk to The Velnix',
+      'Choose the exact combination of voice ordering, table bookings, QR walk-in menus, kitchen routing, billing, or POS integrations your restaurant needs.',
+    cta: 'Customize Your Setup',
     features: [
-      'Custom POS & ERP order injection',
-      'Dedicated voice persona & dialect tuning',
-      'WhatsApp & Walk-in POS early-access rollout',
-      'Custom thermal ticket layouts & multi-kitchen splits',
-      'Dedicated solutions engineer & rollout playbook',
+      'Pick only the modules your venue needs',
+      'Custom POS, UPI & billing software integrations',
+      'Regional Indian languages & custom brand voice',
+      'Multi-outlet menu control & shared guest CRM',
+      'Custom kitchen station splits & ticket layouts',
+      'Dedicated onboarding & tuning by The Velnix',
     ],
   },
+]
+
+export const CUSTOM_MODULE_OPTIONS: string[] = [
+  'Voice Takeaway Orders',
+  'Table Booking',
+  'Walk-in QR Online Menu',
+  'Direct-to-Kitchen Orders',
+  'Table Bill & GST Management',
+  'POS / Multi-Outlet Sync',
 ]

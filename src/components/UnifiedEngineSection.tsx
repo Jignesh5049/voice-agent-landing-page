@@ -2,30 +2,31 @@ import { ArrowRight } from 'lucide-react'
 
 const CHANNELS = [
   {
-    name: 'AI Phone Cashier',
+    name: 'AI Voice Agent',
     status: 'Live today',
     isLive: true,
-    detail: 'Inbound voice calls answered in 0.6s with live menu and modifier enforcement.',
+    detail: 'Answers calls in 0.6s to take takeaway orders and book tables against your Live Menu.',
   },
   {
-    name: 'WhatsApp Ordering',
-    status: 'Next',
-    isLive: false,
-    detail: 'Text and voice-note ordering connected directly to the same menu and KDS.',
+    name: 'Walk-In QR Menu & Billing',
+    status: 'Live today',
+    isLive: true,
+    detail:
+      'Walk-in guests scan a table QR for the online menu—orders go straight to the kitchen with automated billing.',
   },
   {
-    name: 'Walk-In POS',
-    status: 'Roadmap',
+    name: 'WhatsApp & Custom POS',
+    status: 'Custom',
     isLive: false,
-    detail: 'Counter register sharing identical modifiers, loyalty, and Z-Reports.',
+    detail: 'WhatsApp ordering and bespoke POS integrations tailored to what your restaurant needs.',
   },
 ]
 
 const CORE_CAPABILITIES = [
-  'Live Menu & 86 Sync',
+  'Live Menu',
   'Kitchen & Thermal Queue',
-  'Customer CRM & Loyalty',
-  'Unified Z-Reports',
+  'Table Booking & Billing',
+  'Customer CRM & Z-Reports',
 ]
 
 export function UnifiedEngineSection() {
@@ -39,8 +40,7 @@ export function UnifiedEngineSection() {
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[#625850]">
             Passline isn’t a standalone voice bot taped onto an old cash register. Your phone line
-            runs on the exact same menu, kitchen queue, and customer ledger built to unify
-            WhatsApp and walk-in service next.
+            and walk-in QR tables run on the exact same Live Menu, kitchen queue, and billing ledger.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export function UnifiedEngineSection() {
               <div className="h-6 w-px bg-[#1C1613]/30" />
             </div>
             <div className="flex justify-center">
-              <div className="h-6 w-px bg-[#1C1613]/15" />
+              <div className="h-6 w-px bg-[#1C1613]/30" />
             </div>
             <div className="flex justify-center">
               <div className="h-6 w-px bg-[#1C1613]/15" />
@@ -108,12 +108,11 @@ export function UnifiedEngineSection() {
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {CORE_CAPABILITIES.map((cap, idx) => (
+              {CORE_CAPABILITIES.map((cap) => (
                 <div
                   key={cap}
                   className="rounded-lg border border-[#F5EFE6]/10 bg-[#1D1815] px-4 py-3 font-mono text-xs text-[#F5EFE6]"
                 >
-                  <span className="mr-2 text-[#8F847A]">0{idx + 1}</span>
                   {cap}
                 </div>
               ))}

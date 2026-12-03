@@ -1,7 +1,8 @@
 import { PhoneCall } from 'lucide-react'
+import { type PlanOptionId } from '../data/passlineData'
 
 interface FooterCtaSectionProps {
-  onOpenDemo: (tier?: string) => void
+  onOpenDemo: (planId?: PlanOptionId) => void
   onTestVoiceCashier: () => void
 }
 
@@ -16,7 +17,7 @@ export function FooterCtaSection({ onOpenDemo, onTestVoiceCashier }: FooterCtaSe
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A99E93]">
             Launch Passline on your existing restaurant phone number in days—connected directly to
-            your live menu, thermal printer, and customer SMS tracker.
+            your Live Menu, thermal printer, walk-in QR ordering, and customer SMS tracker.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
